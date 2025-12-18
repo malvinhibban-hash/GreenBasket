@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenBasket | Supplier Sayur Segar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #0b5d45;
+      --leaf: #16a55f;
+      --mint: #e5f6ed;
+      --cream: #fdfcf8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--cream);
+      color: #132022;
+      line-height: 1.7;
+    }
+
+    .navbar {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .nav-link { color: var(--pine) !important; font-weight: 600; }
+    .nav-link:hover { color: var(--leaf) !important; }
+
+    section { padding: 90px 0; scroll-margin-top: 90px; }
+
+    #hero {
+      background: radial-gradient(circle at 20% 20%, rgba(22,165,95,.12), transparent 35%),
+                  radial-gradient(circle at 80% 0%, rgba(11,93,69,.12), transparent 30%),
+                  var(--mint);
+      padding-top: 120px;
+    }
+
+    .hero-img {
+      border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.16);
+      object-fit: cover;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.07);
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    .btn-leaf {
+      background: linear-gradient(135deg, var(--leaf), #0f8a5f);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(22,165,95,0.28);
+    }
+    .btn-leaf:hover { color: #fff; filter: brightness(.95); transform: translateY(-1px); }
+
+    .feature {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+    }
+
+    .product-card {
+      background: #fff;
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .product-card .card-img-top {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+    .badge-availability {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--leaf);
+      color: #fff;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .price { color: var(--pine); font-weight: 700; }
+
+    .about-card {
+      background: linear-gradient(145deg, #fff, #effaf4);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+    }
+
+    .contact-card {
+      background: var(--mint);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+    }
+
+    .social {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      background: var(--mint);
+      color: var(--pine);
+      transition: all .15s ease;
+    }
+    .social:hover { background: var(--leaf); color: #fff; transform: translateY(-2px); }
+
+    #contact {
+      background: #0d3c2f;
+      color: #dff1e6;
+    }
+    #contact .col-lg-5 .text-success,
+    #contact .col-lg-5 h3,
+    #contact .col-lg-5 .fw-semibold,
+    #contact .col-lg-5 p {
+      color: #dff1e6 !important;
+    }
+    #contact .col-lg-5 .text-muted {
+      color: #b8d4c4 !important;
+    }
+    #contact .btn-outline-success {
+      border-color: #dff1e6;
+      color: #dff1e6;
+    }
+    #contact .btn-outline-success:hover {
+      background: #dff1e6;
+      color: #0d3c2f;
+    }
+    #contact .contact-card {
+      color: #132022;
+    }
+    #contact .contact-card .text-success {
+      color: var(--leaf) !important;
+    }
+    #contact .contact-card .text-muted {
+      color: #6c757d !important;
+    }
+    #contact .contact-card a:not(.social) {
+      color: #132022 !important;
+    }
+
+    footer {
+      background: #0d3c2f;
+      color: #dff1e6;
+      padding: 24px 0;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 991.98px) {
+      section { padding: 70px 0; }
+      #hero { padding-top: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-success" href="#hero"><i class="bi bi-basket-fill me-1"></i>GreenBasket</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#catalog">Katalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-leaf px-3" target="_blank" rel="noopener" href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20sayur">Hubungi Kami</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="pill mb-3"><i class="bi bi-check-circle-fill text-success"></i> Pasokan segar setiap hari</div>
+          <h1 class="fw-bold display-5" style="color: var(--pine);">Supplier sayur terpercaya untuk restoran, hotel, dan rumah tangga.</h1>
+          <p class="text-muted mb-4">Tim kami menyeleksi langsung dari petani mitra, memastikan kesegaran, sortiran rapi, dan pengiriman tepat waktu ke dapur Anda.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contact" class="btn btn-leaf btn-lg px-4">Hubungi Kami</a>
+            <a href="#catalog" class="btn btn-outline-success btn-lg px-4">Lihat Katalog</a>
+          </div>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <div class="feature flex-fill">
+              <div class="fw-semibold"><i class="bi bi-snow text-success me-2"></i>Rantai dingin terjaga</div>
+              <small class="text-muted">Kualitas stabil sampai tiba.</small>
+            </div>
+            <div class="feature flex-fill">
+              <div class="fw-semibold"><i class="bi bi-calendar-check text-success me-2"></i>Jadwal fleksibel</div>
+              <small class="text-muted">Pengiriman harian & custom.</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img class="img-fluid hero-img" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80" alt="Keranjang sayur segar">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+          <p class="text-success fw-semibold text-uppercase mb-1">Katalog</p>
+          <h2 class="fw-bold" style="color: var(--pine);">Pilihan sayur siap dikirim</h2>
+        </div>
+        <small class="text-muted">Harga placeholder — siap disesuaikan</small>
+      </div>
+      <div class="row g-4">
+        <!-- Repeatable product card -->
+        <!-- 1 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability">Ready</span>
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Brokoli">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Brokoli Premium</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Kuntum rapat, segar untuk kukus atau tumis.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability">Ready</span>
+            <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kol hijau">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Kol Hijau</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Renyah manis, cocok untuk sup & tumisan.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 3 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability bg-secondary">PO</span>
+            <img src="https://images.unsplash.com/photo-1566094126185-4ea118941454?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Wortel">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Wortel Manis</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Tekstur renyah, ideal untuk jus & tumis.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 4 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability">Ready</span>
+            <img src="https://images.unsplash.com/photo-1610348725531-843dff563e7f?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Bayam">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Bayam Organik</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Petik pagi, favorit untuk sup bening.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 5 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability">Ready</span>
+            <img src="https://images.unsplash.com/photo-1619546813926-30e1b46c0f48?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Tomat">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Tomat Merah</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Rasa seimbang, untuk saus & salad.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 6 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability">Ready</span>
+            <img src="https://images.unsplash.com/photo-1506801310323-534be5e7dcef?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Cabai">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Cabai Merah</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Pedas seimbang, cocok untuk sambal.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 7 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability">Ready</span>
+            <img src="https://images.unsplash.com/photo-1437750769465-301382cdf094?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kentang">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Kentang Premium</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Tekstur lembut, pas untuk goreng & rebus.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 8 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card position-relative h-100">
+            <span class="badge-availability bg-secondary">PO</span>
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kacang panjang">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Kacang Panjang</h5>
+              <p class="price">Rp 00.000 / kg</p>
+              <p class="card-text text-muted">Segar renyah, cocok untuk tumisan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <div class="about-card">
+            <p class="text-success fw-semibold text-uppercase mb-2">Tentang</p>
+            <h3 class="fw-bold" style="color: var(--pine);">Kemitraan yang menjaga kualitas & konsistensi.</h3>
+            <p class="text-muted mb-3">GreenBasket bergerak sebagai mitra pasokan sayur yang memastikan sortiran higienis, pengemasan rapi, dan distribusi yang bisa dijadwalkan. Kami mendukung kebutuhan harian hingga volume besar dengan fleksibel.</p>
+            <p class="text-muted mb-4">Tim customer care siap membantu memilih varietas terbaik, menyiapkan penawaran harga, dan menjadwalkan pengiriman sesuai kebutuhan bisnis Anda.</p>
+            <div class="d-flex gap-4">
+              <div>
+                <div class="fw-bold" style="color: var(--leaf);">+50</div>
+                <small class="text-muted">Mitra Horeca</small>
+              </div>
+              <div>
+                <div class="fw-bold" style="color: var(--leaf);">Setiap Hari</div>
+                <small class="text-muted">Slot pengiriman</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <img class="img-fluid rounded-4 shadow-lg" src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1400&q=80" alt="Tim logistik sayur">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <p class="text-success fw-semibold text-uppercase mb-2">Kontak</p>
+          <h3 class="fw-bold" style="color: var(--pine);">Pesan & konsultasi kebutuhan sayur Anda.</h3>
+          <p class="text-muted mb-4">Tanyakan stok, harga, atau jadwal pengiriman. Kami siap membantu dengan respon cepat.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-leaf btn-lg" target="_blank" rel="noopener" href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20sayur"><i class="bi bi-whatsapp me-2"></i>WhatsApp</a>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="contact-card h-100">
+            <div class="row g-3">
+              <div class="col-md-6 d-flex align-items-start gap-3">
+                <div class="text-success fs-4"><i class="bi bi-geo-alt-fill"></i></div>
+                <div>
+                  <div class="fw-semibold">Alamat Gudang</div>
+                  <small class="text-muted">Jl. Contoh Raya No. 45, Jakarta</small>
+                </div>
+              </div>
+              <div class="col-md-6 d-flex align-items-start gap-3">
+                <div class="text-success fs-4"><i class="bi bi-clock-history"></i></div>
+                <div>
+                  <div class="fw-semibold">Operasional</div>
+                  <small class="text-muted">Setiap hari, 05.00 - 17.00</small>
+                </div>
+              </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a class="social" target="_blank" rel="noopener" href="https://instagram.com/placeholder"><i class="bi bi-instagram"></i></a>
+              <a class="social" target="_blank" rel="noopener" href="https://shopee.co.id/placeholder"><i class="bi bi-bag-check"></i></a>
+              <a class="social" target="_blank" rel="noopener" href="https://www.tokopedia.com/placeholder"><i class="bi bi-shop"></i></a>
+              <div class="ms-md-auto">
+                <div class="fw-semibold text-success mb-1">Email</div>
+                <a class="text-decoration-none text-dark" href="mailto:hello@greenbasket.id">hello@greenbasket.id</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>© <span id="year"></span> GreenBasket. Segar, rapi, tepat waktu.</span>
+      <span class="text-muted small">Siap memenuhi kebutuhan Horeca & rumah tangga.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    const nav = document.getElementById('nav');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const bsCollapse = bootstrap.Collapse.getInstance(nav);
+        if (bsCollapse && window.innerWidth < 992) bsCollapse.hide();
+      });
+    });
+  </script>
+</body>
+</html>
+
